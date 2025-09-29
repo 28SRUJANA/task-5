@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopPro - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+   <header>
+    <div class="logo">
+        <img src="logo.jpg" alt="ShopPro Logo" class="logo-img">
+        <span>ShopPro</span>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="wishlist.html" id="wishlist-link">
+            <span id="wishlist-icon">❤️</span>
+            <span id="wishlist-count">0</span>
+        </a>
+        <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+    </nav>
+</header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover the Best Products</h1>
+            <p>Shop the latest gadgets, fashion, and more — all in one place.</p>
+            <a href="products.html" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured">
+        <div class="products-header">
+            <h2>Featured Products</h2>
+        </div>
+        <div class="products-grid" id="featured-products">
+            <!-- Products loaded via JS -->
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 ShopPro. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

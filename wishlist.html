@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopPro - Wishlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+       <header>
+    <div class="logo">
+        <img src="logo.jpg" alt="ShopPro Logo" class="logo-img">
+        <span>ShopPro</span>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="wishlist.html" id="wishlist-link">
+            <span id="wishlist-icon">❤️</span>
+            <span id="wishlist-count">0</span>
+        </a>
+        <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+    </nav>
+</header>
+
+    <!-- Wishlist Section -->
+    <section class="products-section">
+        <h1>Your Wishlist</h1>
+        <div class="products-grid" id="wishlist-products">
+            <!-- Wishlist products loaded via JS -->
+        </div>
+        <p id="empty-message" style="text-align:center; font-size:18px; margin-top:20px; color:#555;"></p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 ShopPro. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Get wishlist from localStorage
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        let products = [
+            {id:1, name:"Smartphone", price:299.99, category:"Electronics", img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"},
+    {id:2, name:"Headphones", price:59.99, category:"Electronics", img:"https://m.media-amazon.com/images/I/610ub5kytVL.jpg"},
+    {id:3, name:"Laptop", price:899.99, category:"Electronics", img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8"},
+    {id:4, name:"Watch", price:199.99, category:"Accessories", img:"https://in.danielwellington.com/cdn/shop/products/731ffc3293c27cb7ae988a77f0db561c635e3b38.png?v=1679929601&width=1500"},
+    {id:5, name:"Camera", price:499.99, category:"Photography", img:"https://www.instax.in/cdn/shop/files/CopyofCopyof1.webp?v=1707396954"},
+    {id:6, name:"SunGlasses", price:100.99, category:"Accessories", img:"https://m.media-amazon.com/images/I/31uQyGvSm3L.jpg"}
+];
+
+        const container = document.getElementById('wishlist-products');
+        const emptyMessage = document.getElementById('empty-message');
+
+        function loadWishlist(){
+            container.innerHTML = "";
+            if(wishlist.length === 0){
+                emptyMessage.innerText = "Your wishlist is empty.";
+                return;
+            } else {
+                emptyMessage.innerText = "";
+            }
+
+            wishlist.forEach(id => {
+                let product = products.find(p => p.id === id);
+                if(product){
+                    let card = document.createElement('div');
+                    card.classList.add('product-card');
+                    card.innerHTML = `
+                        <img src="${product.img}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>$${product.price.toFixed(2)}</p>
+                        <div class="card-buttons">
+                            <button onclick="addToCart(${product.id})">Add to Cart</button>
+                            <span class="wishlist active" onclick="removeFromWishlist(${product.id})">❤️</span>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                }
+            });
+        }
+
+        function removeFromWishlist(id){
+            wishlist = wishlist.filter(pid => pid !== id);
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            loadWishlist();
+            updateWishlistCount();
+        }
+
+        function addToCart(id){
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let product = products.find(p => p.id === id);
+            let existing = cart.find(c => c.id === id);
+
+            if(existing){
+                existing.qty += 1;
+            } else {
+                cart.push({...product, qty:1});
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`${product.name} added to cart!`);
+        }
+
+        // Header counters
+        function updateWishlistCount(){
+            let el = document.getElementById('wishlist-count');
+            if(el) el.innerText = wishlist.length;
+        }
+
+        function updateCartCount(){
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let el = document.getElementById('cart-count');
+            if(el) el.innerText = cart.length;
+        }
+
+        document.addEventListener('DOMContentLoaded', function(){
+            loadWishlist();
+            updateWishlistCount();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
